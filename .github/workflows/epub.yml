@@ -1,0 +1,67 @@
+name: Générer le EPUB
+
+on:
+  push:
+    branches:
+      - main
+      - 'vibe/**'
+    paths:
+      - 'course/**'
+      - '.github/workflows/epub.yml'
+  pull_request:
+    paths:
+      - 'course/**'
+      - '.github/workflows/epub.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epub-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generer-epub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer les sources
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Préparer main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: git checkout -B main origin/main
+      - name: Installer Pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+      - name: Générer le EPUB
+        run: |
+          pandoc course/README.md course/[0-9]*.md \
+            --from=markdown \
+            --to=epub \
+            --toc \
+            --metadata lang=fr \
+            --metadata title="Linux — Zero to Hero" \
+            --metadata creator="TataneCode" \
+            --output=linux-zero-to-hero.epub
+      - name: Valider le EPUB
+        run: unzip -t linux-zero-to-hero.epub
+      - name: Publier l’artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-zero-to-hero-${{ github.run_id }}
+          path: linux-zero-to-hero.epub
+      - name: Ajouter le EPUB au dépôt sur main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -z "$(git status --porcelain -- linux-zero-to-hero.epub)" ]; then
+            echo "EPUB déjà à jour"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- linux-zero-to-hero.epub
+          git commit -m "Génère le EPUB du parcours Linux [skip ci]"
+          git push origin HEAD:main
