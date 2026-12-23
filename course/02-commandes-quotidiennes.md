@@ -43,19 +43,39 @@ rm -ri /tmp/linux-demo
 
 Vérifie toujours le chemin avant une suppression récursive.
 
-## Lire et filtrer du texte
+## Afficher des portions de fichier
 
 ```bash
-cat /etc/os-release
 less /var/log/syslog
 head -n 20 /var/log/syslog
 tail -n 20 /var/log/syslog
+sed -n '10,25p' /var/log/syslog
 tail -f /var/log/syslog
-grep -Rni "error" /var/log
 wc -l /etc/os-release
 ```
 
-`less` permet de parcourir un fichier sans le charger entièrement en mémoire. `tail -f` suit les ajouts en temps réel. `grep` filtre les lignes ; `-R` recherche récursivement, `-n` numérote les lignes et `-i` ignore la casse.
+- `less` permet de parcourir un fichier sans le charger entièrement en mémoire.
+- `head -n 20` affiche les vingt premières lignes.
+- `tail -n 20` affiche les vingt dernières lignes.
+- `sed -n '10,25p'` affiche les lignes 10 à 25 sans modifier le fichier.
+- `tail -f` suit les ajouts en temps réel.
+- `wc -l` compte les lignes.
+
+## Rechercher dans un fichier avec grep
+
+```bash
+grep -n "error" /var/log/syslog
+grep -ni "failed" /var/log/syslog
+grep -n "^ID=" /etc/os-release
+grep -n "error" /var/log/syslog | head -n 20
+grep -Rni "error" /var/log
+```
+
+- `grep -n` affiche les lignes correspondantes avec leur numéro.
+- `grep -i` ignore la casse.
+- `^ID=` recherche une ligne qui commence par `ID=`.
+- `head -n 20` limite l’affichage à vingt résultats.
+- `grep -R` recherche récursivement dans un répertoire.
 
 ## Transformer du texte
 
@@ -75,19 +95,29 @@ printf 'bonjour\n' > /tmp/linux-demo/message.txt
 printf 'suite\n' >> /tmp/linux-demo/message.txt
 cat /tmp/linux-demo/message.txt
 cat /etc/os-release | grep '^ID=' | tee /tmp/linux-demo/identifiant.txt
+grep -n "error" /var/log/syslog 2> /tmp/linux-demo/grep-erreurs.txt
+grep -n "error" /var/log/syslog 2>&1 | tee /tmp/linux-demo/grep-sortie.txt
+grep -n "error" /var/log/syslog &> /tmp/linux-demo/grep-complet.txt
 ```
 
 - `>` remplace le contenu d’un fichier.
 - `>>` ajoute du contenu à la fin.
 - `|` passe la sortie d’une commande à l’entrée de la suivante.
+- `2>` redirige uniquement les erreurs, ou `stderr`, vers un fichier.
+- `2>&1` redirige les erreurs vers la sortie standard avant de les passer dans un tube.
+- `&>` capture à la fois la sortie standard et les erreurs.
 - `tee` écrit dans un fichier tout en affichant le résultat.
 
-Pour capturer les erreurs :
+### Code de retour de grep
 
 ```bash
-commande 2> /tmp/linux-demo/erreurs.txt
-commande &> /tmp/linux-demo/sortie.txt
+grep -n "^ID=" /etc/os-release
+echo $?
+grep -n "chaine-absente" /etc/os-release
+echo $?
 ```
+
+`echo $?` affiche le code de retour de la commande précédente : `0` si `grep` a trouvé une correspondance, `1` si aucune correspondance n’a été trouvée et `2` en cas d’erreur.
 
 ## Trouver de l’aide
 
