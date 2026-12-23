@@ -87,7 +87,7 @@ Sur la famille Red Hat, les drivers NVIDIA passent généralement par RPM Fusion
 mokutil --sb-state
 ```
 
-Si Secure Boot est actif, utilise de préférence les modules signés fournis par Ubuntu. Avec DKMS sous Debian, une inscription MOK peut être demandé lors de l’installation ou du rechargement des modules.
+Si Secure Boot est actif, utilise de préférence les modules signés fournis par Ubuntu. Avec DKMS sous Debian, une inscription MOK peut être demandée lors de l’installation ou du rechargement des modules.
 
 ## CUDA : kit de développement distinct du driver graphique
 
@@ -102,6 +102,45 @@ nvidia-smi
 ```
 
 Sous Ubuntu, utilise le dépôt NVIDIA officiel pour une version récente du kit de développement. La version de CUDA doit être compatible avec le driver installé et la carte.
+
+## Exemple : RTX 4060 (Ada Lovelace)
+
+La RTX 4060 utilise l’architecture Ada Lovelace et est compatible avec les kernel modules NVIDIA open source et le firmware GSP. Les composants utilisateur et CUDA restent propriétaires.
+
+Sous Debian :
+
+```bash
+sudo apt update
+sudo apt install linux-headers-$(uname -r)
+sudo apt install nvidia-open-kernel-dkms nvidia-driver
+```
+
+Si le firmware GSP est nécessaire :
+
+```bash
+sudo apt install firmware-nvidia-gsp
+```
+
+Sous Ubuntu :
+
+```bash
+ubuntu-drivers devices
+sudo ubuntu-drivers install
+```
+
+Vérifie que la branche choisie se termine par `-open`. Avec Secure Boot, privilégie les modules signés fournis par Ubuntu.
+
+Vérification du driver :
+
+```bash
+nvidia-smi
+```
+
+La RTX 4060 a une compute capability 8.9. Pour le calcul CUDA, installe un kit de développement compatible avec le driver : `nvidia-cuda-toolkit` sous Debian dans `non-free`, ou le dépôt NVIDIA officiel sous Ubuntu.
+
+```bash
+nvcc --version
+```
 
 ## Vérification et diagnostic
 
