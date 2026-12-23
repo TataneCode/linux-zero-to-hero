@@ -109,6 +109,17 @@ Vérifie dans cet ordre :
 
 Un problème de clipboard peut venir du serveur graphique, d’un outil manquant, d’une option Vim ou d’une gestion différente du collage par le terminal.
 
+## Sélection primaire et tmux
+
+```bash
+wl-copy -p 'texte de sélection'
+wl-paste -p
+xclip -selection primary -o
+tmux set-option -g set-clipboard on
+```
+
+`-p` avec `wl-clipboard` utilise la sélection primaire. Sous tmux, `set-clipboard on` demande au terminal de synchroniser le clipboard. Le bracketed paste dépend aussi du terminal et de l’application.
+
 ## Points de vérification
 
 ```bash

@@ -100,6 +100,24 @@ umask
 
 `umask` retire des permissions aux fichiers créés. Un masque `022` donne généralement `644` aux fichiers et `755` aux répertoires.
 
+## Auditer les droits et sudo
+
+```bash
+getent passwd utilisateur
+getent group
+groups utilisateur
+sudo visudo
+getfacl fichier.txt
+setfacl -m u:utilisateur:rwx fichier.txt
+find /etc -perm -0002
+```
+
+- `visudo` valide le fichier sudoers avant modification.
+- `getfacl` et `setfacl` gèrent les ACL lorsque le système de fichiers les prend en charge.
+- `find -perm -0002` recherche les fichiers inscriptibles par les autres ; à utiliser avec prudence.
+
+Teste `setfacl` sur un fichier de test avant de l’appliquer à une configuration sensible.
+
 ## Points de vérification
 
 ```bash

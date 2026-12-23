@@ -78,6 +78,17 @@ loginctl show-session "$XDG_SESSION_ID" -p Type -p Desktop
 
 Le serveur d’affichage et la couche de compatibilité XWayland influencent le partage du clipboard entre applications. Les problèmes avec Vim ou Neovim sont traités dans le chapitre 11.
 
+## Gestionnaires de connexion et sessions
+
+```bash
+systemctl status gdm
+systemctl status sddm
+loginctl list-sessions
+loginctl terminate-session identifiant
+```
+
+GDM est associé à GNOME et SDDM à KDE sur de nombreuses installations, sans être exclusif. `loginctl terminate-session` ferme une session graphique ; vérifie l’identifiant avant exécution.
+
 ## Points de vérification
 
 ```bash

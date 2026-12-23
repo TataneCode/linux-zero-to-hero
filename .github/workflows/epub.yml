@@ -8,6 +8,10 @@ on:
     paths:
       - 'course/**'
       - '.github/workflows/epub.yml'
+  pull_request:
+    paths:
+      - 'course/**'
+      - '.github/workflows/epub.yml'
   workflow_dispatch:
 
 permissions:
@@ -24,8 +28,10 @@ jobs:
       - name: Récupérer les sources
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
           fetch-depth: 0
+      - name: Préparer main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: git checkout -B main origin/main
       - name: Installer Pandoc
         run: |
           sudo apt-get update
@@ -40,7 +46,15 @@ jobs:
             --metadata title="Linux — Zero to Hero" \
             --metadata creator="TataneCode" \
             --output=linux-zero-to-hero.epub
-      - name: Ajouter le EPUB au dépôt
+      - name: Valider le EPUB
+        run: unzip -t linux-zero-to-hero.epub
+      - name: Publier l’artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-zero-to-hero-${{ github.run_id }}
+          path: linux-zero-to-hero.epub
+      - name: Ajouter le EPUB au dépôt sur main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           if [ -z "$(git status --porcelain -- linux-zero-to-hero.epub)" ]; then
             echo "EPUB déjà à jour"
@@ -50,4 +64,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- linux-zero-to-hero.epub
           git commit -m "Génère le EPUB du parcours Linux [skip ci]"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin HEAD:main

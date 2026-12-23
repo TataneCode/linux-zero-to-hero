@@ -112,6 +112,17 @@ journalctl -p err -b
 
 Ne redémarre pas une machine de production sans planifier l’interruption.
 
+## Versions, dépendances et intégrité
+
+```bash
+apt-cache policy paquet
+rpm -V paquet
+dnf repoquery --requires paquet
+dnf needs-restarting
+```
+
+`apt-cache policy` montre les versions et origines disponibles. `rpm -V` vérifie les fichiers d’un paquet RPM. `dnf repoquery` examine les dépendances. `dnf needs-restarting` peut signaler les services concernés par une mise à jour si l’extension est installée.
+
 ## Points de vérification
 
 ```bash

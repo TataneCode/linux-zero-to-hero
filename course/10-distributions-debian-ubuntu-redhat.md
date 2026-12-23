@@ -107,6 +107,19 @@ command -v apt
 
 L’absence d’une commande est normale si elle appartient à l’autre famille.
 
+## Cycles de publication et migration
+
+| Distribution | Canal ou modèle |
+| --- | --- |
+| Debian | stable, testing, unstable |
+| Ubuntu | LTS ou version intermédiaire |
+| Fedora | versions courtes en amont de RHEL |
+| RHEL | support d’entreprise |
+| CentOS Stream | développement en amont de RHEL |
+| AlmaLinux, Rocky Linux | compatibilité avec RHEL |
+
+Avant une migration entre familles, vérifie les paquets, les dépôts, les noms des services, AppArmor ou SELinux, ainsi que les sauvegardes.
+
 ## Points de vérification
 
 ```bash

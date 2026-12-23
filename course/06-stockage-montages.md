@@ -85,6 +85,25 @@ sudo lvs
 
 `pvs` montre les volumes physiques, `vgs` les groupes de volumes et `lvs` les volumes logiques. L’extension d’un volume logique nécessite aussi la commande adaptée à son système de fichiers.
 
+## Inodes, démontage et extension LVM
+
+```bash
+df -i
+sudo fuser -v /mnt
+sudo lsof +f -- /mnt
+```
+
+Un système de fichiers peut être plein d’inodes alors que `df -h` montre encore de l’espace. `fuser` et `lsof` identifient les processus qui utilisent un montage.
+
+Extension LVM sur une VM de test uniquement :
+
+```bash
+sudo lvextend -L +2G /dev/nom_du_groupe/nom_du_volume
+sudo resize2fs /dev/nom_du_groupe/nom_du_volume
+```
+
+Vérifie le système de fichiers avant d’utiliser `resize2fs` ou `xfs_growfs`, et conserve une sauvegarde.
+
 ## Points de vérification
 
 ```bash

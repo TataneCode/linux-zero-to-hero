@@ -80,6 +80,18 @@ sudo journalctl --disk-usage
 
 Limite les services exposés, utilise SSH avec clés plutôt que mots de passe lorsque possible et documente les changements d’administration.
 
+## Tester une restauration
+
+```bash
+mkdir -p /tmp/restauration-test
+tar -xzf /mnt/backup/home.tar.gz -C /tmp/restauration-test
+rsync -n -aAXH --delete /home/ /mnt/backup/home/
+```
+
+La restauration dans `/tmp` ne modifie pas les données sources. `rsync -n` simule la synchronisation ; relis la sortie avant d’ajouter `--delete` pour de vrai.
+
+Pour les sauvegardes sensibles, ajoute un chiffrement avec `gpg`, `restic` ou `borg` selon les outils disponibles.
+
 ## Points de vérification
 
 ```bash

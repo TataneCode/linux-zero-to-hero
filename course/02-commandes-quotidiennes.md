@@ -119,6 +119,26 @@ echo $?
 
 `echo $?` affiche le code de retour de la commande précédente : `0` si `grep` a trouvé une correspondance, `1` si aucune correspondance n’a été trouvée et `2` en cas d’erreur.
 
+## Options grep et comparaison de fichiers
+
+```bash
+grep -E 'error|failed' /var/log/syslog
+grep -v '^#' /etc/os-release
+grep -c '^ID=' /etc/os-release
+grep -l 'error' /var/log/*
+grep -C 2 'error' /var/log/syslog
+find /tmp/linux-demo -type f -print0 | xargs -0 -r file
+diff -u /etc/os-release /tmp/linux-demo/os-release.txt
+```
+
+- `-E` accepte une expression régulière étendue.
+- `-v` inverse la sélection.
+- `-c` compte les correspondances.
+- `-l` liste seulement les fichiers concernés.
+- `-C 2` affiche deux lignes de contexte.
+- `xargs -0` préserve les noms contenant des espaces.
+- `diff -u` compare deux fichiers en affichant les différences.
+
 ## Trouver de l’aide
 
 ```bash

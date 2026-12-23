@@ -89,6 +89,17 @@ Une méthode générale :
 4. Tester une correction sur une VM de préparation.
 5. Appliquer la correction en production avec un plan de retour arrière.
 
+## Vérification après déploiement
+
+```bash
+systemctl is-active nom_du_service
+systemctl is-enabled nom_du_service
+ss -tulpn | grep ':443'
+curl -I https://serveur
+```
+
+Un déploiement est terminé seulement si le service est actif, le port est accessible et la réponse HTTP est attendue. Conserve les versions installées, les logs et une sauvegarde avant d’appliquer un retour arrière.
+
 ## Checklist finale
 
 ```bash

@@ -84,6 +84,18 @@ sudo firewall-cmd --reload
 
 Les options `--permanent` modifient la configuration persistante. `--reload` l’applique.
 
+## Diagnostics réseau et SSH détaillés
+
+```bash
+ip -br addr
+ip route get 192.0.2.1
+resolvectl status
+ssh -v utilisateur@serveur
+sudo nft list ruleset
+```
+
+`ip -br` donne un affichage court. `ip route get` montre la route choisie pour une destination. `resolvectl` examine systemd-resolved lorsqu’il est utilisé. `ssh -v` détaille la négociation SSH. `nft list ruleset` affiche les règles nftables.
+
 ## Points de vérification
 
 ```bash

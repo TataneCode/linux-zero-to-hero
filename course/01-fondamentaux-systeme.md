@@ -79,6 +79,18 @@ L’administration peut utiliser une interface graphique ou le terminal. Ubuntu 
 
 Ce parcours privilégie le terminal, car les commandes restent utilisables sur un serveur sans interface graphique et sur une connexion SSH.
 
+## Chemins et environnement de la VM
+
+Sur les installations récentes avec usrmerge, `/bin` et `/sbin` peuvent être des liens vers `/usr/bin` et `/usr/sbin`. `man hier` donne la description de l’arborescence.
+
+```bash
+man hier
+realpath ~/.bashrc
+systemd-detect-virt
+```
+
+`realpath` résout un chemin absolu. `systemd-detect-virt` indique si la machine est une VM ou un conteneur lorsque cette information est disponible.
+
 ## Points de vérification
 
 ```bash

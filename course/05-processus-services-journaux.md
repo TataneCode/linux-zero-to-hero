@@ -87,6 +87,18 @@ ls -lah /etc/cron.d
 
 Les timers systemd sont souvent préférables pour les tâches système. `crontab` permet de gérer les tâches de l’utilisateur courant. Les fichiers de `/etc/cron.d` définissent des tâches système.
 
+## Personnaliser une unité et rotation des journaux
+
+```bash
+sudo systemctl edit nginx
+sudo systemctl daemon-reload
+systemctl list-dependencies nginx
+journalctl --since yesterday --until today
+sudo logrotate -d /etc/logrotate.conf
+```
+
+`systemctl edit` crée une surcharge locale d’une unité. `daemon-reload` recharge les définitions systemd. `logrotate -d` simule la rotation sans modifier les logs.
+
 ## Points de vérification
 
 ```bash
