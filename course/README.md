@@ -6,7 +6,7 @@ Ce parcours vise à passer d’un usage quotidien de Linux à une administration
 
 Le parcours suppose que tu sais déjà naviguer dans un terminal, lancer des commandes et utiliser une machine virtuelle. Il ne repart pas de zéro sur la saisie clavier ou la navigation dans un système de fichiers.
 
-Les chapitres couvrent les fondamentaux, les commandes quotidiennes, les utilisateurs et permissions, les paquets, les services, le stockage, le réseau, la sécurité, les sauvegardes, les bureaux KDE et GNOME, les distributions et le clipboard. Le dernier chapitre propose une synthèse pour administrer une VM.
+Les chapitres couvrent les fondamentaux, les commandes quotidiennes, les utilisateurs et permissions, les paquets, les services, le stockage, le réseau, la sécurité, les sauvegardes, les bureaux KDE et GNOME, les distributions, le clipboard et les drivers graphiques AMD et NVIDIA. Le dernier chapitre propose une synthèse pour administrer une VM.
 
 ## Ordre de lecture
 
@@ -21,7 +21,8 @@ Les chapitres couvrent les fondamentaux, les commandes quotidiennes, les utilisa
 9. [KDE et GNOME](09-bureaux-kde-gnome.md)
 10. [Distributions Debian, Ubuntu et Red Hat](10-distributions-debian-ubuntu-redhat.md)
 11. [Clipboard Wayland, X11, Vim et Neovim](11-clipboard-wayland-x11-vim-neovim.md)
-12. [Synthèse : administrer une VM](12-synthese-administration-vm.md)
+12. [Drivers graphiques AMD et NVIDIA](12-drivers-graphiques-amd-nvidia.md)
+13. [Synthèse : administrer une VM](13-synthese-administration-vm.md)
 
 ## EPUB
 

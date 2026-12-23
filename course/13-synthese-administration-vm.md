@@ -1,4 +1,4 @@
-# 12 — Synthèse : administrer une VM
+# 13 — Synthèse : administrer une VM
 
 ## Objectifs
 

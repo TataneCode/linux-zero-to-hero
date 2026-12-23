@@ -4,7 +4,7 @@ Parcours d’apprentissage de l’administration Linux en ligne de commande, des
 
 ## Parcours
 
-Le cours est organisé en douze fiches progressives :
+Le cours est organisé en treize fiches progressives :
 
 - fondamentaux du système ;
 - commandes quotidiennes ;
@@ -17,6 +17,7 @@ Le cours est organisé en douze fiches progressives :
 - bureaux KDE et GNOME ;
 - différences entre Debian, Ubuntu et Red Hat ;
 - clipboard Wayland, X11, Vim et Neovim ;
+- drivers graphiques AMD et NVIDIA ;
 - synthèse d’administration d’une VM.
 
 [Ouvrir le parcours complet](course/README.md)
